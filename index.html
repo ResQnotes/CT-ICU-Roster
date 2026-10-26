@@ -7,40 +7,56 @@
 
 <style>
     body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; padding: 20px; }
-    .container { max-width: 1000px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; padding-bottom: 50px; }
-    h2 { text-align: center; color: #1e3a8a; }
-    .selection-panel { border: 2px solid #3b82f6; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
-    .doc-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-    .doc-btn { padding: 10px 14px; border-radius: 20px; border: 1px solid #ccc; cursor: pointer; font-weight: bold; transition: 0.3s; }
-    .doc-btn span { display: block; font-size: 11px; }
-    .doc-btn:disabled { background: #ddd; cursor: not-allowed; opacity: 0.7; }
+    .container { max-width: 1050px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; padding-bottom: 60px; }
+    h2 { text-align: center; color: #1e3a8a; margin-top: 0; }
+    
+    .selection-panel { border: 2px solid #3b82f6; padding: 15px; margin-bottom: 15px; border-radius: 8px; background: #f8fafc; }
+    .doc-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .doc-btn { padding: 8px 14px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: bold; transition: 0.2s; }
+    .doc-btn:hover:not(:disabled) { background: #e0f2fe; border-color: #3b82f6; }
+    .doc-btn span { display: block; font-size: 11px; color: #475569; }
+    .doc-btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; opacity: 0.7; }
     
     .leave-summary-bar { background: #fef2f2; border: 1px solid #fca5a5; padding: 12px; border-radius: 6px; margin-bottom: 15px; color: #991b1b; font-size: 14px; }
     .leave-summary-bar strong { color: #dc2626; }
-    .leave-item { display: inline-block; background: #fff; border: 1px solid #fca5a5; padding: 2px 8px; border-radius: 4px; margin: 2px 5px; font-weight: 600; font-size: 13px;}
+    .leave-item { display: inline-block; background: #fff; border: 1px solid #fca5a5; padding: 2px 8px; border-radius: 4px; margin: 2px 5px; font-weight: 600; font-size: 13px; }
 
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; vertical-align: middle; }
-    th { background: #eee; }
-    .day-name { font-weight: bold; color: #4b5563; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; vertical-align: middle; }
+    th { background: #f1f5f9; color: #1e293b; }
+    .day-name { font-weight: bold; color: #334155; }
     
-    input[type="date"] { padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; cursor: pointer; }
+    input[type="date"] { padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-family: inherit; cursor: pointer; font-size: 13px; }
     
-    .assignable { width: 90%; min-height: 38px; padding: 6px; cursor: pointer; border: 1px solid #ccc; border-radius: 6px; background: #fff; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: auto; transition: 0.2s; }
+    .assignable { width: 92%; min-height: 38px; padding: 6px; cursor: pointer; border: 1px dashed #cbd5e1; border-radius: 6px; background: #fff; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: auto; transition: 0.2s; }
     .selected-input { border: 2px solid #3b82f6; background-color: #eff6ff; outline: none; box-shadow: 0 0 5px rgba(59, 130, 246, 0.4); }
     
-    .name-chip { background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; border: 1px solid #bae6fd; }
+    .name-chip { background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; border: 1px solid #bae6fd; display: inline-flex; align-items: center; gap: 5px; }
+    .name-chip .remove-chip { font-size: 14px; font-weight: bold; cursor: pointer; opacity: 0.6; }
+    .name-chip .remove-chip:hover { opacity: 1; color: #ef4444; }
     .night-chip { background: #1e293b; color: #f8fafc; border-color: #0f172a; }
     .leave-chip { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
 
-    .print { margin-top: 15px; float: right; padding: 10px 20px; background: green; color: white; border: none; cursor: pointer; border-radius: 5px; font-weight: bold; }
+    .action-bar { margin-top: 15px; display: flex; justify-content: flex-end; gap: 10px; }
+    .btn-action { padding: 10px 20px; color: white; border: none; cursor: pointer; border-radius: 5px; font-weight: bold; }
+    .print-btn { background: #16a34a; }
+    .print-btn:hover { background: #15803d; }
+    .reset-all-btn { background: #64748b; }
+    .reset-all-btn:hover { background: #475569; }
     .clear-btn { background: #ef4444; color: white; border-color: #b91c1c; }
+    .clear-btn:hover:not(:disabled) { background: #dc2626; border-color: #991c1c; }
+    
     .developer-credit { position: absolute; bottom: 15px; left: 0; right: 0; text-align: center; font-size: 11px; color: #9ca3af; }
     
     @media print {
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .print, .selection-panel { display: none; }
-        .container { box-shadow: none; padding: 0; }
+        body { background: #fff; padding: 0; }
+        .action-bar, .selection-panel { display: none; }
+        .container { box-shadow: none; padding: 0; max-width: 100%; }
+        .assignable { border: none; }
+        .name-chip .remove-chip { display: none; }
+        input[type="date"] { border: none; font-weight: bold; text-align: center; }
+        input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
         .developer-credit { position: static; margin-top: 20px; }
     }
 </style>
@@ -50,80 +66,133 @@
 <div class="container">
     <h2>CT-ICU Weekly Roster</h2>
     <div class="selection-panel">
-        <b>💡 নির্দেশনা:</b> আগে নিচের যেকোনো বক্সে ক্লিক করুন → তারপর ওপর থেকে ডাক্তার নির্বাচন করুন
-        <div class="doc-buttons" id="buttons" style="margin-top: 10px;"></div>
+        <b>💡 নির্দেশনা:</b> আগে নিচের যেকোনো বক্সে ক্লিক করুন → তারপর ওপর থেকে ডাক্তার নির্বাচন করুন। (১ম দিনের তারিখ দিলে বাকি দিনগুলো অটোমেটিক বসে যাবে এবং নামের পাশের <b>×</b> চিহ্নে ক্লিক করে একক নাম মুছতে পারবেন)
+        <div class="doc-buttons" id="buttons"></div>
     </div>
 
-    <div class="leave-summary-bar" id="leaveBar"><strong>🌴 আজকের ছুটিতে:</strong> কোনো ছুটি নির্ধারিত নেই</div>
+    <div class="leave-summary-bar" id="leaveBar"><strong>🌴 ছুটিতে আছেন:</strong> কোনো ছুটি নির্ধারিত নেই</div>
 
     <table>
         <thead>
             <tr>
-                <th width="15%">Date</th>
-                <th width="10%">Day</th>
-                <th width="25%">Morning</th>
-                <th width="25%">Night (Max 2)</th>
-                <th width="25%">On Leave</th>
+                <th width="16%">Date</th>
+                <th width="12%">Day</th>
+                <th width="24%">Morning</th>
+                <th width="24%">Night (Max 2)</th>
+                <th width="24%">On Leave</th>
             </tr>
         </thead>
-        <tbody id="rosterBody">
-            </tbody>
+        <tbody id="rosterBody"></tbody>
     </table>
-    <button class="print" onclick="window.print()">Print Roster</button>
+
+    <div class="action-bar">
+        <button class="btn-action reset-all-btn" onclick="resetFullRoster()">Reset Roster</button>
+        <button class="btn-action print-btn" onclick="window.print()">Print Roster</button>
+    </div>
+
     <div class="developer-credit">Developed by Dr. Mirza Shamim</div>
 </div>
 
 <script>
-    const doctors = ['Haider', 'Anamika', 'Anik', 'Farhana', 'Lubna', 'Mahmood', 'Mehedi', 'Nasrin', 'Saki', 'Shamim', 'Sharif'];
+    // ১৩ জন ডাক্তারের তালিকা
+    const doctors = [
+        'Haider', 'Anamika', 'Anik', 'Farhana', 'Lubna', 
+        'Mahmood', 'Mehedi', 'Nasrin', 'Saki', 'Shamim', 
+        'Sharif', 'Rafi', 'Eham'
+    ];
+    const dayNames = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
     let active = null;
 
-    // Create 7 Rows
+    // ৭ দিনের সারি তৈরি
     const tbody = document.getElementById("rosterBody");
-    for(let i=1; i<=7; i++) {
+    for (let i = 1; i <= 7; i++) {
         tbody.innerHTML += `<tr>
-            <td><input type="date" onchange="updateRowDay(this)"></td>
-            <td class="day-name">-</td>
+            <td><input type="date" id="date_${i}" onchange="handleDateChange(${i}, this.value)"></td>
+            <td class="day-name" id="day_${i}">-</td>
             <td><div id="d${i}_m" class="assignable" data-names=""></div></td>
             <td><div id="d${i}_n" class="assignable" data-names=""></div></td>
             <td><div id="d${i}_l" class="assignable" data-names=""></div></td>
         </tr>`;
     }
 
-    function updateRowDay(input) {
-        const dayNames = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
-        let dateVal = new Date(input.value);
-        let dayName = isNaN(dateVal.getTime()) ? "-" : dayNames[dateVal.getDay()];
-        input.parentElement.nextElementSibling.innerText = dayName;
+    // তারিখ পরিবর্তন ও অটো-ফিল
+    function handleDateChange(rowNum, val) {
+        updateSingleDateDisplay(rowNum, val);
+        
+        if (rowNum === 1 && val) {
+            let baseDate = new Date(val);
+            for (let i = 2; i <= 7; i++) {
+                let nextInput = document.getElementById(`date_${i}`);
+                if (!nextInput.value) {
+                    let nextDate = new Date(baseDate);
+                    nextDate.setDate(baseDate.getDate() + (i - 1));
+                    let formatted = nextDate.toISOString().split('T')[0];
+                    nextInput.value = formatted;
+                    updateSingleDateDisplay(i, formatted);
+                }
+            }
+        }
         updateLeaveBar();
+        saveToLocalStorage();
     }
 
+    function updateSingleDateDisplay(rowNum, val) {
+        let dayCell = document.getElementById(`day_${rowNum}`);
+        if (!val) {
+            dayCell.innerText = "-";
+            return;
+        }
+        let dateVal = new Date(val);
+        dayCell.innerText = isNaN(dateVal.getTime()) ? "-" : dayNames[dateVal.getDay()];
+    }
+
+    // Local Storage-এ সংরক্ষণ
     function saveToLocalStorage() {
-        let rosterData = {};
+        let rosterData = { boxes: {}, dates: {} };
         document.querySelectorAll(".assignable").forEach(box => {
-            rosterData[box.id] = box.getAttribute("data-names") || "";
+            rosterData.boxes[box.id] = box.getAttribute("data-names") || "";
         });
-        localStorage.setItem("ctIcuRoster", JSON.stringify(rosterData));
+        for (let i = 1; i <= 7; i++) {
+            rosterData.dates[`date_${i}`] = document.getElementById(`date_${i}`).value || "";
+        }
+        localStorage.setItem("ctIcuRosterFinal", JSON.stringify(rosterData));
     }
 
+    // Local Storage থেকে লোড করা
     function loadFromLocalStorage() {
-        let savedData = localStorage.getItem("ctIcuRoster");
+        let savedData = localStorage.getItem("ctIcuRosterFinal");
         if (savedData) {
             let rosterData = JSON.parse(savedData);
-            document.querySelectorAll(".assignable").forEach(box => {
-                if (rosterData[box.id]) {
-                    box.setAttribute("data-names", rosterData[box.id]);
-                    renderChips(box);
+            if (rosterData.dates) {
+                for (let i = 1; i <= 7; i++) {
+                    let dateVal = rosterData.dates[`date_${i}`] || "";
+                    document.getElementById(`date_${i}`).value = dateVal;
+                    updateSingleDateDisplay(i, dateVal);
                 }
-            });
+            }
+            if (rosterData.boxes) {
+                document.querySelectorAll(".assignable").forEach(box => {
+                    if (rosterData.boxes[box.id]) {
+                        box.setAttribute("data-names", rosterData.boxes[box.id]);
+                        renderChips(box);
+                    }
+                });
+            }
         }
     }
 
+    // ডাক্তারদের বাটন ও অ্যাসাইনমেন্ট সংখ্যা (ছুটিসহ সর্বোচ্চ ৪টি)
     function renderButtons() {
         let counts = {};
         doctors.forEach(d => counts[d] = 0);
+
         document.querySelectorAll(".assignable").forEach(box => {
             let names = box.getAttribute("data-names");
-            if (names) names.split(",").forEach(n => { if(counts[n] !== undefined) counts[n]++; });
+            if (names) {
+                names.split(",").forEach(n => {
+                    if (counts[n] !== undefined) counts[n]++;
+                });
+            }
         });
 
         let container = document.getElementById("buttons");
@@ -145,24 +214,44 @@
         updateLeaveBar();
     }
 
+    // বক্সে ডাক্তারের নাম যোগ ও শর্তাবলী যাচাই
     function addName(name) {
         if (!active) { alert("আগে টেবিল থেকে একটি বক্স সিলেক্ট করুন!"); return; }
         let row = active.closest("tr");
         let tbody = row.parentNode;
         let rowIndex = Array.from(tbody.children).indexOf(row);
         
-        // Validation Logic
+        // ১. No Double Duty: একই দিনে একাধিক বক্সে নাম রাখা যাবে না
         let used = false;
-        row.querySelectorAll(".assignable").forEach(box => { if((box.getAttribute("data-names") || "").split(",").includes(name)) used = true; });
-        if (used) { alert("⚠️ একই দিনে ডাবল ডিউটি বা ছুটির সাথে ডিউটি দেওয়া যাবে না!"); return; }
+        row.querySelectorAll(".assignable").forEach(box => {
+            if ((box.getAttribute("data-names") || "").split(",").includes(name)) used = true;
+        });
+        if (used) { alert("⚠️ একই দিনে ডাবল ডিউটি বা ছুটির সাথে ডিউটি দেওয়া যাবে না!"); return; }
 
+        // ২. Post-Night Rest: আগের দিন নাইট থাকলে পরের দিন মর্নিং দেওয়া যাবে না
         if (active.id.endsWith("_m") && rowIndex > 0) {
-            let prev = tbody.children[rowIndex - 1].querySelector("[id$='_n']");
-            if ((prev.getAttribute("data-names") || "").split(",").includes(name)) { alert("⚠️ নাইট শিফটের পরের দিন সকালে ডিউটি দেওয়া যাবে না!"); return; }
+            let prevNight = tbody.children[rowIndex - 1].querySelector("[id$='_n']");
+            if ((prevNight.getAttribute("data-names") || "").split(",").includes(name)) {
+                alert("⚠️ নাইট শিফটের পরের দিন সকালে ডিউটি দেওয়া যাবে না!");
+                return;
+            }
+        }
+
+        // পরের দিন মর্নিং আগে থেকে দেওয়া থাকলে আগের দিন নাইটে দেওয়া যাবে না
+        if (active.id.endsWith("_n") && rowIndex < 6) {
+            let nextMorning = tbody.children[rowIndex + 1].querySelector("[id$='_m']");
+            if ((nextMorning.getAttribute("data-names") || "").split(",").includes(name)) {
+                alert("⚠️ এই ডাক্তারের পরের দিন মর্নিং ডিউটি রয়েছে, তাই আজ নাইট দেওয়া যাবে না!");
+                return;
+            }
         }
         
+        // ৩. Night Duty: সর্বোচ্চ ২ জন
         let currentNames = active.getAttribute("data-names") ? active.getAttribute("data-names").split(",") : [];
-        if (active.id.endsWith("_n") && currentNames.length >= 2) { alert("⚠️ নাইট শিফটে ২ জনের বেশি দেওয়া যাবে না!"); return; }
+        if (active.id.endsWith("_n") && currentNames.length >= 2) {
+            alert("⚠️ নাইট শিফটে ২ জনের বেশি দেওয়া যাবে না!");
+            return;
+        }
         
         currentNames.push(name);
         active.setAttribute("data-names", currentNames.join(","));
@@ -171,6 +260,19 @@
         saveToLocalStorage();
     }
 
+    // একক নাম মুছে ফেলা
+    function removeSingleName(boxId, nameToRemove, event) {
+        event.stopPropagation();
+        let box = document.getElementById(boxId);
+        let currentNames = box.getAttribute("data-names") ? box.getAttribute("data-names").split(",") : [];
+        let updatedNames = currentNames.filter(n => n !== nameToRemove);
+        box.setAttribute("data-names", updatedNames.join(","));
+        renderChips(box);
+        renderButtons();
+        saveToLocalStorage();
+    }
+
+    // বক্সে চিপ রেন্ডার করা
     function renderChips(box) {
         let names = box.getAttribute("data-names");
         box.innerHTML = "";
@@ -180,28 +282,67 @@
             span.className = "name-chip";
             if (box.id.endsWith("_n")) span.classList.add("night-chip");
             if (box.id.endsWith("_l")) span.classList.add("leave-chip");
-            span.innerText = name;
+            span.innerHTML = `${name} <span class="remove-chip" title="Remove" onclick="removeSingleName('${box.id}', '${name}', event)">×</span>`;
             box.appendChild(span);
         });
     }
 
+    // Leave Management: ছুটিতে থাকা ডাক্তারদের তালিকা
     function updateLeaveBar() {
         let leaveRecords = [];
         document.querySelectorAll("tbody tr").forEach(row => {
-            let date = row.querySelector("input").value;
+            let dateVal = row.querySelector("input").value;
+            let formattedDate = dateVal ? dateVal.split("-").reverse().join("/") : "তারিখহীন";
             let names = row.querySelector("[id$='_l']").getAttribute("data-names");
-            if (names) names.split(",").forEach(n => { if(n) leaveRecords.push(`<span class="leave-item">${n} (${date || 'তারিখহীন'})</span>`); });
+            if (names) {
+                names.split(",").forEach(n => {
+                    if (n) leaveRecords.push(`<span class="leave-item">${n} (${formattedDate})</span>`);
+                });
+            }
         });
-        document.getElementById("leaveBar").innerHTML = `<strong>🌴 ছুটিতে আছেন:</strong> ${leaveRecords.length > 0 ? leaveRecords.join(" ") : 'কেউ নেই'}`;
+        document.getElementById("leaveBar").innerHTML = `<strong>🌴 ছুটিতে আছেন:</strong> ${leaveRecords.length > 0 ? leaveRecords.join(" ") : 'কোনো ছুটি নির্ধারিত নেই'}`;
     }
 
-    function clearField() { if (active) { active.setAttribute("data-names", ""); renderChips(active); renderButtons(); saveToLocalStorage(); } }
+    // সিলেক্ট করা বক্স খালি করা
+    function clearField() {
+        if (active) {
+            active.setAttribute("data-names", "");
+            renderChips(active);
+            renderButtons();
+            saveToLocalStorage();
+        }
+    }
 
+    // পুরো রোস্টার রিসেট করা
+    function resetFullRoster() {
+        if (confirm("আপনি কি নিশ্চিতভাবে পুরো সপ্তাহের রোস্টার মুছে ফেলতে চান?")) {
+            localStorage.removeItem("ctIcuRosterFinal");
+            document.querySelectorAll(".assignable").forEach(box => {
+                box.setAttribute("data-names", "");
+                box.innerHTML = "";
+            });
+            for (let i = 1; i <= 7; i++) {
+                document.getElementById(`date_${i}`).value = "";
+                document.getElementById(`day_${i}`).innerText = "-";
+            }
+            renderButtons();
+        }
+    }
+
+    // বক্স সিলেকশন ইভেন্ট
     document.querySelectorAll(".assignable").forEach(box => {
-        box.onclick = (e) => { e.stopPropagation(); document.querySelectorAll(".assignable").forEach(i => i.classList.remove('selected-input')); active = box; active.classList.add('selected-input'); };
+        box.onclick = (e) => {
+            e.stopPropagation();
+            document.querySelectorAll(".assignable").forEach(i => i.classList.remove('selected-input'));
+            active = box;
+            active.classList.add('selected-input');
+        };
     });
 
-    window.onload = () => { loadFromLocalStorage(); renderButtons(); };
+    window.onload = () => {
+        loadFromLocalStorage();
+        renderButtons();
+    };
 </script>
 </body>
 </html>
