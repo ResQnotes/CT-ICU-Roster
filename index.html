@@ -7,7 +7,7 @@
 
 <style>
     body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; padding: 20px; }
-    .container { max-width: 1050px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; }
+    .container { max-width: 1050px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; padding-bottom: 60px; }
     h2 { text-align: center; color: #1e3a8a; margin-top: 0; }
     
     .selection-panel { border: 2px solid #3b82f6; padding: 15px; margin-bottom: 15px; border-radius: 8px; background: #f8fafc; }
@@ -46,6 +46,7 @@
     .clear-btn { background: #ef4444; color: white; border-color: #b91c1c; }
     .clear-btn:hover:not(:disabled) { background: #dc2626; border-color: #991c1c; }
     
+    .developer-credit { position: absolute; bottom: 15px; left: 0; right: 0; text-align: center; font-size: 11px; color: #9ca3af; }
     .roster-motto { padding: 5px 8px; font-size: 13px; line-height: 18px; color: #475569; background: #f0fdfa; }
     .roster-motto strong { color: #115e59; font-size: 14px; }
     tr { break-inside: avoid; }
@@ -59,6 +60,7 @@
         .name-chip .remove-chip { display: none; }
         input[type="date"] { border: none; font-weight: bold; text-align: center; }
         input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
+        .developer-credit { position: static; margin-top: 20px; }
         .roster-motto { color: #334155; }
     }
 </style>
@@ -92,7 +94,7 @@
         <button class="btn-action print-btn" onclick="window.print()">Print Roster</button>
     </div>
 
-
+    <div class="developer-credit">Developed by Dr. Mirza Shamim</div>
 </div>
 
 <script>
