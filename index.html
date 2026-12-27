@@ -7,7 +7,7 @@
 
 <style>
     body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; padding: 20px; }
-    .container { max-width: 1050px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; padding-bottom: 60px; }
+    .container { max-width: 1050px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; }
     h2 { text-align: center; color: #1e3a8a; margin-top: 0; }
     
     .selection-panel { border: 2px solid #3b82f6; padding: 15px; margin-bottom: 15px; border-radius: 8px; background: #f8fafc; }
@@ -46,7 +46,9 @@
     .clear-btn { background: #ef4444; color: white; border-color: #b91c1c; }
     .clear-btn:hover:not(:disabled) { background: #dc2626; border-color: #991c1c; }
     
-    .developer-credit { position: absolute; bottom: 15px; left: 0; right: 0; text-align: center; font-size: 11px; color: #9ca3af; }
+    .developer-credit { padding: 5px 8px; font-size: 13px; line-height: 18px; color: #475569; background: #f0fdfa; }
+    .developer-credit strong { color: #115e59; font-size: 14px; }
+    tr { break-inside: avoid; }
     
     @media print {
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -57,7 +59,7 @@
         .name-chip .remove-chip { display: none; }
         input[type="date"] { border: none; font-weight: bold; text-align: center; }
         input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
-        .developer-credit { position: static; margin-top: 20px; }
+        .developer-credit { color: #334155; }
     }
 </style>
 </head>
@@ -90,7 +92,7 @@
         <button class="btn-action print-btn" onclick="window.print()">Print Roster</button>
     </div>
 
-    <div class="developer-credit">Developed by Dr. Mirza Shamim</div>
+
 </div>
 
 <script>
@@ -106,13 +108,16 @@
     // ৭ দিনের সারি তৈরি
     const tbody = document.getElementById("rosterBody");
     for (let i = 1; i <= 7; i++) {
-        tbody.innerHTML += `<tr>
+        tbody.innerHTML += `<tr class="duty-row">
             <td><input type="date" id="date_${i}" onchange="handleDateChange(${i}, this.value)"></td>
             <td class="day-name" id="day_${i}">-</td>
             <td><div id="d${i}_m" class="assignable" data-names=""></div></td>
             <td><div id="d${i}_n" class="assignable" data-names=""></div></td>
             <td><div id="d${i}_l" class="assignable" data-names=""></div></td>
         </tr>`;
+        if (i === 4) {
+            tbody.innerHTML += `<tr><td colspan="5" class="developer-credit">Developed by <strong>Dr. Mirza Shamim</strong></td></tr>`;
+        }
     }
 
     // তারিখ পরিবর্তন ও অটো-ফিল
@@ -219,8 +224,8 @@
     function addName(name) {
         if (!active) { alert("আগে টেবিল থেকে একটি বক্স সিলেক্ট করুন!"); return; }
         let row = active.closest("tr");
-        let tbody = row.parentNode;
-        let rowIndex = Array.from(tbody.children).indexOf(row);
+        const dutyRows = Array.from(row.parentNode.querySelectorAll("tr.duty-row"));
+        const rowIndex = dutyRows.indexOf(row);
         
         // ১. No Double Duty: একই দিনে একাধিক বক্সে নাম রাখা যাবে না
         let used = false;
@@ -231,7 +236,7 @@
 
         // ২. Post-Night Rest: আগের দিন নাইট থাকলে পরের দিন মর্নিং দেওয়া যাবে না
         if (active.id.endsWith("_m") && rowIndex > 0) {
-            let prevNight = tbody.children[rowIndex - 1].querySelector("[id$='_n']");
+            let prevNight = dutyRows[rowIndex - 1].querySelector("[id$='_n']");
             if ((prevNight.getAttribute("data-names") || "").split(",").includes(name)) {
                 alert("⚠️ নাইট শিফটের পরের দিন সকালে ডিউটি দেওয়া যাবে না!");
                 return;
@@ -240,7 +245,7 @@
 
         // পরের দিন মর্নিং আগে থেকে দেওয়া থাকলে আগের দিন নাইটে দেওয়া যাবে না
         if (active.id.endsWith("_n") && rowIndex < 6) {
-            let nextMorning = tbody.children[rowIndex + 1].querySelector("[id$='_m']");
+            let nextMorning = dutyRows[rowIndex + 1].querySelector("[id$='_m']");
             if ((nextMorning.getAttribute("data-names") || "").split(",").includes(name)) {
                 alert("⚠️ এই ডাক্তারের পরের দিন মর্নিং ডিউটি রয়েছে, তাই আজ নাইট দেওয়া যাবে না!");
                 return;
@@ -291,7 +296,7 @@
     // Leave Management: ছুটিতে থাকা ডাক্তারদের তালিকা
     function updateLeaveBar() {
         let leaveRecords = [];
-        document.querySelectorAll("tbody tr").forEach(row => {
+        document.querySelectorAll("tbody tr.duty-row").forEach(row => {
             let dateVal = row.querySelector("input").value;
             let formattedDate = dateVal ? dateVal.split("-").reverse().join("/") : "তারিখহীন";
             let names = row.querySelector("[id$='_l']").getAttribute("data-names");
