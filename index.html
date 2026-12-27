@@ -46,8 +46,8 @@
     .clear-btn { background: #ef4444; color: white; border-color: #b91c1c; }
     .clear-btn:hover:not(:disabled) { background: #dc2626; border-color: #991c1c; }
     
-    .developer-credit { padding: 5px 8px; font-size: 13px; line-height: 18px; color: #475569; background: #f0fdfa; }
-    .developer-credit strong { color: #115e59; font-size: 14px; }
+    .roster-motto { padding: 5px 8px; font-size: 13px; line-height: 18px; color: #475569; background: #f0fdfa; }
+    .roster-motto strong { color: #115e59; font-size: 14px; }
     tr { break-inside: avoid; }
     
     @media print {
@@ -59,7 +59,7 @@
         .name-chip .remove-chip { display: none; }
         input[type="date"] { border: none; font-weight: bold; text-align: center; }
         input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
-        .developer-credit { color: #334155; }
+        .roster-motto { color: #334155; }
     }
 </style>
 </head>
@@ -116,7 +116,7 @@
             <td><div id="d${i}_l" class="assignable" data-names=""></div></td>
         </tr>`;
         if (i === 4) {
-            tbody.innerHTML += `<tr><td colspan="5" class="developer-credit">Developed by <strong>Dr. Mirza Shamim</strong></td></tr>`;
+            tbody.innerHTML += `<tr><td colspan="5" class="roster-motto"><strong>Make life easier for others, and your own life will be easier too.</strong></td></tr>`;
         }
     }
 
