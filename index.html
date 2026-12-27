@@ -96,7 +96,7 @@
 <script>
     // ডাক্তারদের তালিকা
     const doctors = [
-        'Haider', 'Dr. Alavi', 'Anik', 'Farhana', 'Lubna', 
+        'Haider', 'Alavi', 'Anik', 'Farhana', 'Lubna', 
         'Mehedi', 'Nasrin', 'Saki', 'Shamim', 
         'Sharif', 'Rafi', 'Eham'
     ];
@@ -173,7 +173,8 @@
             if (rosterData.boxes) {
                 document.querySelectorAll(".assignable").forEach(box => {
                     if (rosterData.boxes[box.id]) {
-                        box.setAttribute("data-names", rosterData.boxes[box.id]);
+                        const names = rosterData.boxes[box.id].split(",").map(name => name === "Dr. Alavi" ? "Alavi" : name);
+                        box.setAttribute("data-names", names.join(","));
                         renderChips(box);
                     }
                 });
